@@ -2,9 +2,8 @@ package ru.kafpin.frostbuy;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import ru.kafpin.frostbuy.dao.ApiGameDAO;
 import java.sql.*;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -17,9 +16,11 @@ public class PostgresGameDAO implements GameDAO {
     private static final Logger logger = LoggerFactory.getLogger(PostgresGameDAO.class);
     // Соединение с базой данных, передаваемое при инициализации
     private final Connection connection;
+    private final ApiGameDAO api;
 
     public PostgresGameDAO(Connection connection) {
         this.connection = connection;
+        this.api = DatabaseManager.getInstance().getApiGameDAO(connection);
     }
 
     /**
@@ -28,6 +29,9 @@ public class PostgresGameDAO implements GameDAO {
      */
     @Override
     public List<Game> getAll() {
+        if (api != null) {
+            return api.getAll();
+        }
         logger.debug("Запрос получения всех игр из базы данных...");
         List<Game> games = new ArrayList<>();
         String sql = QueryLoader.get("game.get_all");
@@ -50,6 +54,9 @@ public class PostgresGameDAO implements GameDAO {
      */
     @Override
     public Optional<Game> getById(Long id) {
+        if (api != null) {
+            return api.getById(id);
+        }
         logger.debug("Запрос получения игры по ID: {}", id);
         String sql = QueryLoader.get("game.get_by_id");
         try (PreparedStatement ps = connection.prepareStatement(sql)) {
@@ -73,6 +80,10 @@ public class PostgresGameDAO implements GameDAO {
      */
     @Override
     public void add(Game game) {
+        if (api != null) {
+            api.add(game);
+            return;
+        }
         logger.info("Добавление новой игры: {}", game.getTitle());
         String sql = QueryLoader.get("game.add");
         try (CallableStatement cs = connection.prepareCall(sql)) {
@@ -105,6 +116,10 @@ public class PostgresGameDAO implements GameDAO {
      */
     @Override
     public void update(Game game) {
+        if (api != null) {
+            api.update(game);
+            return;
+        }
         logger.info("Обновление игры с ID: {}, Название: {}", game.getId(), game.getTitle());
         String sql = QueryLoader.get("game.update");
         try (CallableStatement cs = connection.prepareCall(sql)) {
@@ -138,6 +153,10 @@ public class PostgresGameDAO implements GameDAO {
      */
     @Override
     public void delete(Long id) {
+        if (api != null) {
+            api.delete(id);
+            return;
+        }
         logger.warn("Удаление игры с ID: {}", id);
         String sql = QueryLoader.get("game.delete");
         try (CallableStatement cs = connection.prepareCall(sql)) {
@@ -156,6 +175,9 @@ public class PostgresGameDAO implements GameDAO {
      */
     @Override
     public List<Game> findByTitle(String title) {
+        if (api != null) {
+            return api.findByTitle(title);
+        }
         logger.debug("Поиск игры по названию: '{}'", title);
         List<Game> games = new ArrayList<>();
         String sql = QueryLoader.get("game.find_by_title");
@@ -175,6 +197,9 @@ public class PostgresGameDAO implements GameDAO {
 
     @Override
     public List<Game> findByGenre(Genre genre) {
+        if (api != null) {
+            return api.findByGenre(genre);
+        }
         return List.of();
     }
 
