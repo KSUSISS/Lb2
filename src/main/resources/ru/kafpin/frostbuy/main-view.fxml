@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="600.0" prefWidth="1000.0" styleClass="root" stylesheets="@style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ru.kafpin.frostbuy.MainController">
+   <top>
+      <HBox alignment="CENTER_LEFT" prefHeight="60.0" styleClass="top-panel" BorderPane.alignment="CENTER">
+         <Label styleClass="logo-text" text="%logo.text">
+            <HBox.margin>
+               <Insets left="20.0" />
+            </HBox.margin>
+         </Label>
+         <Region HBox.hgrow="ALWAYS" />
+         <Button mnemonicParsing="false" styleClass="button" text="%btn.logout" onAction="#onLogoutClick">
+            <HBox.margin>
+               <Insets right="20.0" />
+            </HBox.margin>
+         </Button>
+      </HBox>
+   </top>
+   <center>
+      <TabPane prefHeight="200.0" prefWidth="200.0" tabClosingPolicy="UNAVAILABLE" BorderPane.alignment="CENTER">
+         <tabs>
+            <!-- Вкладка 1: Управление играми -->
+            <Tab text="%tab.catalog">
+               <VBox spacing="10.0">
+                  <padding><Insets bottom="10.0" left="10.0" right="10.0" top="10.0" /></padding>
+                  <HBox alignment="CENTER_LEFT" spacing="15.0">
+                     <children>
+                        <Button mnemonicParsing="false" onAction="#onAddGameClick" styleClass="button" text="%btn.add_game" />
+                        <Button mnemonicParsing="false" onAction="#onManageGenresClick" styleClass="button" text="%btn.manage_genres" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="searchField" prefWidth="250.0" promptText="%prompt.search_name" />
+                        <ChoiceBox fx:id="genreFilter" prefWidth="150.0" />
+                        <Button mnemonicParsing="false" onAction="#onClearFiltersClick" style="-fx-background-color: #415a77; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand;" text="%btn.reset" />
+                     </children>
+                  </HBox>
+                  <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="edge-to-edge" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent;">
+                     <FlowPane fx:id="gamesFlowPane" hgap="20.0" vgap="20.0" style="-fx-background-color: #1b2838;">
+                        <padding><Insets bottom="15.0" left="15.0" right="15.0" top="15.0" /></padding>
+                     </FlowPane>
+                  </ScrollPane>
+               </VBox>
+            </Tab>
+
+            <!-- Вкладка 2: Учет ключей и физических копий (Склад и Ключи) -->
+            <Tab text="%tab.inventory">
+               <SplitPane dividerPositions="0.25" style="-fx-background-color: transparent;">
+                  <items>
+                     <!-- Левая панель: поиск и список игр -->
+                     <VBox spacing="10.0" minWidth="220.0" maxWidth="350.0">
+                        <padding><Insets bottom="10.0" left="10.0" right="10.0" top="10.0" /></padding>
+                        <children>
+                           <TextField fx:id="inventorySearchField" promptText="%prompt.search_game" />
+                           <ListView fx:id="inventoryGamesListView" VBox.vgrow="ALWAYS" />
+                        </children>
+                     </VBox>
+                     
+                     <!-- Правая панель: управление ключами и дисками -->
+                     <VBox spacing="15.0">
+                        <padding><Insets bottom="15.0" left="15.0" right="15.0" top="15.0" /></padding>
+                        <children>
+                           <Label fx:id="selectedGameTitleLabel" text="%label.select_game" styleClass="title-label" />
+                           
+                           <TabPane fx:id="inventoryTabPane" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS" visible="false">
+                              <tabs>
+                                 <!-- Под-вкладка 1: Цифровые ключи -->
+                                 <Tab text="%tab.digital_keys">
+                                    <VBox spacing="10.0">
+                                       <padding><Insets bottom="10.0" left="0.0" right="0.0" top="10.0" /></padding>
+                                       <children>
+                                          <TableView fx:id="keysTableView" VBox.vgrow="ALWAYS">
+                                             <columns>
+                                                <TableColumn fx:id="keyValueColumn" prefWidth="410.0" text="%column.key_value" />
+                                                <TableColumn fx:id="keyStatusColumn" prefWidth="120.0" text="%column.key_status" />
+                                             </columns>
+                                          </TableView>
+                                          
+                                          <HBox spacing="10.0" alignment="CENTER_LEFT" styleClass="details-card" style="-fx-padding: 10;">
+                                             <children>
+                                                <TextField fx:id="newKeyField" promptText="%prompt.new_key" HBox.hgrow="ALWAYS" />
+                                                <ChoiceBox fx:id="keyStatusChoiceBox" prefWidth="120.0" />
+                                                <Button mnemonicParsing="false" onAction="#onAddKeyClick" styleClass="button" text="%btn.add" />
+                                             </children>
+                                          </HBox>
+                                          
+                                          <HBox spacing="10.0" alignment="CENTER_LEFT">
+                                             <children>
+                                                <Button mnemonicParsing="false" onAction="#onDeleteKeyClick" styleClass="delete-button" text="%btn.delete_selected" />
+                                                <Region HBox.hgrow="ALWAYS" />
+                                                <Label text="%label.change_status_to" textFill="WHITE" />
+                                                <ChoiceBox fx:id="changeStatusChoiceBox" prefWidth="120.0" />
+                                                <Button mnemonicParsing="false" onAction="#onChangeStatusClick" styleClass="button" text="%btn.apply" />
+                                             </children>
+                                          </HBox>
+                                       </children>
+                                    </VBox>
+                                 </Tab>
+                                 
+                                 <!-- Под-вкладка 2: Физические копии -->
+                                 <Tab text="%tab.physical_copies">
+                                    <VBox spacing="10.0">
+                                       <padding><Insets bottom="10.0" left="0.0" right="0.0" top="10.0" /></padding>
+                                       <children>
+                                          <TableView fx:id="physicalCopiesTableView" VBox.vgrow="ALWAYS" prefHeight="250.0">
+                                             <columns>
+                                                <TableColumn fx:id="physicalPlatformColumn" text="%column.platform" prefWidth="350.0" />
+                                                <TableColumn fx:id="physicalStockColumn" text="%column.stock_count" prefWidth="180.0" />
+                                             </columns>
+                                          </TableView>
+                                          
+                                          <HBox spacing="15.0" alignment="CENTER_LEFT" styleClass="details-card" style="-fx-padding: 10;">
+                                             <children>
+                                                <Label fx:id="editPhysicalPlatformLabel" text="%label.platform_not_selected" textFill="WHITE" style="-fx-font-weight: bold;" prefWidth="250.0" />
+                                                <Label text="%label.disks_count" textFill="WHITE" />
+                                                <Spinner fx:id="physicalStockSpinner" prefWidth="120.0" editable="true" />
+                                                <Button mnemonicParsing="false" onAction="#onSaveStockClick" styleClass="button" text="%btn.save_stock" />
+                                             </children>
+                                          </HBox>
+                                       </children>
+                                    </VBox>
+                                 </Tab>
+                              </tabs>
+                           </TabPane>
+                        </children>
+                     </VBox>
+                  </items>
+               </SplitPane>
+            </Tab>
+
+            <!-- Вкладка 3: Обработка заказов -->
+            <Tab text="%tab.orders">
+               <SplitPane dividerPositions="0.45" style="-fx-background-color: transparent;">
+                  <items>
+                     <!-- Левая панель: Список заказов -->
+                     <VBox spacing="10.0" minWidth="350.0">
+                        <padding><Insets bottom="10.0" left="10.0" right="10.0" top="10.0" /></padding>
+                        <children>
+                           <HBox spacing="10.0" alignment="CENTER_LEFT">
+                              <children>
+                                 <TextField fx:id="orderSearchField" promptText="%prompt.search_buyer" HBox.hgrow="ALWAYS" />
+                                 <ChoiceBox fx:id="orderStatusFilterChoiceBox" prefWidth="120.0" />
+                              </children>
+                           </HBox>
+                           <TableView fx:id="ordersTableView" VBox.vgrow="ALWAYS">
+                              <columns>
+                                 <TableColumn fx:id="orderIdColumn" text="%column.id" prefWidth="50.0" />
+                                 <TableColumn fx:id="orderCustomerColumn" text="%column.customer" prefWidth="140.0" />
+                                 <TableColumn fx:id="orderDateColumn" text="%column.date" prefWidth="120.0" />
+                                 <TableColumn fx:id="orderSumColumn" text="%column.sum" prefWidth="80.0" />
+                                 <TableColumn fx:id="orderStatusColumn" text="%column.status" prefWidth="100.0" />
+                              </columns>
+                           </TableView>
+                        </children>
+                     </VBox>
+                     
+                     <!-- Правая панель: Детали заказа -->
+                     <VBox spacing="15.0">
+                        <padding><Insets bottom="15.0" left="15.0" right="15.0" top="15.0" /></padding>
+                        <children>
+                           <Label text="%label.order_details" styleClass="title-label" />
+                           
+                           <VBox fx:id="orderDetailsVBox" spacing="15.0" VBox.vgrow="ALWAYS" visible="false">
+                              <children>
+                                 <!-- Информация о клиенте и деталях заказа -->
+                                 <HBox spacing="20.0">
+                                    <children>
+                                       <!-- Карточка клиента -->
+                                       <VBox spacing="8.0" HBox.hgrow="ALWAYS" styleClass="details-card" style="-fx-padding: 12;">
+                                          <children>
+                                             <Label text="%label.buyer" styleClass="card-header" />
+                                             <Label fx:id="customerNameLabel" text="" textFill="WHITE" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+                                             <Label fx:id="customerEmailLabel" text="" textFill="#e0e1dd" />
+                                             <Label fx:id="customerPhoneLabel" text="" textFill="#e0e1dd" />
+                                          </children>
+                                       </VBox>
+                                       
+                                       <!-- Параметры заказа -->
+                                       <VBox spacing="8.0" HBox.hgrow="ALWAYS" styleClass="details-card" style="-fx-padding: 12;">
+                                          <children>
+                                             <Label text="%label.order_params" styleClass="card-header" />
+                                             <Label fx:id="orderPaymentLabel" text="" textFill="WHITE" />
+                                             <Label fx:id="orderDeliveryLabel" text="" textFill="WHITE" />
+                                             <Label fx:id="orderStatusLabel" text="" styleClass="status-label" />
+                                          </children>
+                                       </VBox>
+                                    </children>
+                                 </HBox>
+                                 
+                                 <!-- Панель смены статуса -->
+                                 <HBox spacing="10.0" alignment="CENTER_LEFT" styleClass="details-card" style="-fx-padding: 10;">
+                                    <children>
+                                       <Label text="%label.change_status_to" textFill="WHITE" />
+                                       <ChoiceBox fx:id="changeOrderStatusChoiceBox" prefWidth="150.0" />
+                                       <Button mnemonicParsing="false" onAction="#onApplyOrderStatusClick" styleClass="button" text="%btn.apply" />
+                                    </children>
+                                 </HBox>
+                                 
+                                 <!-- Содержимое заказа -->
+                                 <Label text="%label.order_composition" textFill="WHITE" style="-fx-font-size: 14px; -fx-font-weight: bold;" />
+                                 
+                                 <TableView fx:id="orderItemsTableView" VBox.vgrow="ALWAYS" prefHeight="200.0">
+                                    <columns>
+                                       <TableColumn fx:id="itemGameColumn" text="%column.game" prefWidth="180.0" />
+                                       <TableColumn fx:id="itemFormatColumn" text="%column.format" prefWidth="90.0" />
+                                       <TableColumn fx:id="itemDetailColumn" text="%column.details" prefWidth="180.0" />
+                                       <TableColumn fx:id="itemPriceColumn" text="%column.price" prefWidth="80.0" />
+                                       <TableColumn fx:id="itemQtyColumn" text="%column.quantity" prefWidth="60.0" />
+                                       <TableColumn fx:id="itemCostColumn" text="%column.cost" prefWidth="90.0" />
+                                    </columns>
+                                 </TableView>
+                              </children>
+                           </VBox>
+                        </children>
+                     </VBox>
+                  </items>
+               </SplitPane>
+            </Tab>
+
+            <!-- Вкладка 4: Статистика -->
+            <Tab text="%tab.stats">
+               <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="edge-to-edge" style="-fx-background-color: transparent;">
+                  <content>
+                     <VBox spacing="20.0" styleClass="stats-container">
+                        <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
+                        <children>
+                           <Label text="%label.stats_summary" styleClass="title-label" />
+                           
+                           <FlowPane hgap="20.0" vgap="20.0" prefWrapLength="900.0">
+                              <children>
+                                 <!-- Карточка 1: Выручка -->
+                                 <VBox prefWidth="210.0" prefHeight="130.0" spacing="10.0" styleClass="stat-card-revenue">
+                                    <children>
+                                       <Label text="%stat.revenue" styleClass="stat-header" />
+                                       <Label fx:id="revenueLabel" text="0.00 ₽" textFill="WHITE" style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+                                       <Label text="%stat.revenue_desc" styleClass="stat-desc" />
+                                    </children>
+                                 </VBox>
+                                 
+                                 <!-- Карточка 2: Продано копий -->
+                                 <VBox prefWidth="210.0" prefHeight="130.0" spacing="10.0" styleClass="stat-card-sales">
+                                    <children>
+                                       <Label text="%stat.copies_sold" styleClass="stat-header" />
+                                       <Label fx:id="copiesSoldLabel" text="0 шт." textFill="WHITE" style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+                                       <Label text="%stat.copies_sold_desc" styleClass="stat-desc" />
+                                    </children>
+                                 </VBox>
+                                 
+                                 <!-- Карточка 3: Оплачено заказов -->
+                                 <VBox prefWidth="210.0" prefHeight="130.0" spacing="10.0" styleClass="stat-card-orders">
+                                    <children>
+                                       <Label text="%stat.paid_orders" styleClass="stat-header" />
+                                       <Label fx:id="paidOrdersLabel" text="0" textFill="WHITE" style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+                                       <Label text="%stat.paid_orders_desc" styleClass="stat-desc" />
+                                    </children>
+                                 </VBox>
+                                 
+                                 <!-- Карточка 4: Лидер продаж -->
+                                 <VBox prefWidth="210.0" prefHeight="130.0" spacing="10.0" styleClass="stat-card-bestseller">
+                                    <children>
+                                       <Label text="%stat.bestseller" styleClass="stat-header" />
+                                       <Label fx:id="bestSellerLabel" text="%stats.no_sales" textFill="WHITE" style="-fx-font-size: 14px; -fx-font-weight: bold;" wrapText="true" minHeight="35.0" />
+                                       <Label text="%stat.bestseller_desc" styleClass="stat-desc" />
+                                    </children>
+                                 </VBox>
+                              </children>
+                           </FlowPane>
+                        </children>
+                     </VBox>
+                  </content>
+               </ScrollPane>
+            </Tab>
+
+            <!-- Вкладка 5: Настройки -->
+            <Tab text="%tab.settings">
+               <VBox spacing="20.0">
+                  <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
+                  <children>
+                     <Label text="%label.ui_settings" styleClass="title-label" />
+                     
+                     <VBox spacing="10.0" styleClass="details-card" style="-fx-padding: 20;" maxWidth="450.0">
+                        <children>
+                           <Label text="%label.theme" textFill="WHITE" style="-fx-font-weight: bold;" />
+                           <ChoiceBox fx:id="themeChoiceBox" prefWidth="410.0" />
+                           <Label text="%label.theme_desc" styleClass="stat-desc" wrapText="true" />
+                           
+                           <Region prefHeight="10.0" />
+                           
+                           <Label text="%label.language" textFill="WHITE" style="-fx-font-weight: bold;" />
+                           <ChoiceBox fx:id="languageChoiceBox" prefWidth="410.0" />
+                           <Label text="%label.language_desc" styleClass="stat-desc" wrapText="true" />
+                        </children>
+                     </VBox>
+                  </children>
+               </VBox>
+            </Tab>
+         </tabs>
+      </TabPane>
+   </center>
+</BorderPane>

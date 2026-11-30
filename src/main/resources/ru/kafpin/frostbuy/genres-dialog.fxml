@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefWidth="400.0" prefHeight="450.0" spacing="15.0" styleClass="root" stylesheets="@style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ru.kafpin.frostbuy.GenresController">
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+   <children>
+      <Label text="%dialog.genres.title" style="-fx-text-fill: #00f2ff; -fx-font-size: 20px; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, #00f2ff, 10, 0.3, 0, 0);" />
+      
+      <!-- Список жанров -->
+      <ListView fx:id="genresListView" VBox.vgrow="ALWAYS" style="-fx-background-color: #0d1b2a; -fx-control-inner-background: #0d1b2a; -fx-text-fill: white; -fx-border-color: #415a77; -fx-border-radius: 5; -fx-background-radius: 5;" />
+      
+      <!-- Поле ввода названия -->
+      <VBox spacing="5.0">
+         <children>
+            <Label text="%label.genre_title" textFill="WHITE" style="-fx-font-weight: bold; -fx-font-size: 12px;" />
+            <TextField fx:id="genreNameField" promptText="%prompt.genre_title" style="-fx-background-color: #0d1b2a; -fx-text-fill: white; -fx-border-color: #415a77; -fx-border-radius: 5; -fx-background-radius: 5; -fx-prompt-text-fill: #778da9;" />
+         </children>
+      </VBox>
+      
+      <!-- Кнопки управления -->
+      <HBox spacing="10.0" alignment="CENTER_LEFT">
+         <children>
+            <Button fx:id="addBtn" mnemonicParsing="false" onAction="#onAddClick" styleClass="button" text="%btn.add" prefHeight="30.0" prefWidth="100.0" />
+            <Button fx:id="saveBtn" mnemonicParsing="false" onAction="#onSaveClick" styleClass="button" text="%btn.save" prefHeight="30.0" prefWidth="100.0" disable="true" />
+            <Button fx:id="deleteBtn" mnemonicParsing="false" onAction="#onDeleteClick" styleClass="button" style="-fx-background-color: linear-gradient(to bottom, #ff6b6b, #ee5253); -fx-text-fill: white;" text="%btn.delete" prefHeight="30.0" prefWidth="100.0" />
+         </children>
+      </HBox>
+   </children>
+</VBox>

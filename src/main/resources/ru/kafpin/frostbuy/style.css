@@ -1,0 +1,681 @@
+/* Глобальный фон с глубоким синим цветом */
+.root {
+    -fx-background-color: #1b2838;
+    -fx-font-family: "Segoe UI Semibold", sans-serif;
+}
+
+/* Верхняя панель - делаем её полупрозрачной "стеклянной" */
+.top-panel {
+    -fx-background-color: rgba(13, 27, 42, 0.8);
+    -fx-border-color: #00f2ff;
+    -fx-border-width: 0 0 2 0;
+    -fx-padding: 10 20 10 20;
+}
+
+/* Логотип FrostBuy с сильным неоновым свечением */
+.logo-text {
+    -fx-text-fill: #00f2ff;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, #00f2ff, 20, 0.5, 0, 0);
+}
+
+
+.button {
+    -fx-background-color: linear-gradient(to bottom, #00f2ff, #00b4d8);
+    -fx-text-fill: #0d1b2a;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+.button:hover {
+    -fx-background-color: #ffffff;
+    -fx-effect: dropshadow(gaussian, #00f2ff, 10, 0.5, 0, 0);
+}
+
+/* --- Стили для TabPane (Вкладки) --- */
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #171a21;
+}
+.tab-pane .tab {
+    -fx-background-color: #0d1b2a;
+    -fx-text-base-color: #778da9;
+    -fx-border-color: #415a77;
+    -fx-border-width: 1 1 0 1;
+    -fx-border-radius: 5 5 0 0;
+    -fx-background-radius: 5 5 0 0;
+}
+.tab-pane .tab:selected {
+    -fx-background-color: #2a475e;
+    -fx-text-base-color: #00f2ff;
+}
+
+
+.tab-pane .tab-content-area {
+    -fx-background-color: #1b2838;
+}
+
+/* --- Стили для ScrollPane (Скролл с карточками) --- */
+/* УБИВАЕМ БЕЛЫЙ ФОН У СКРОЛЛА */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-control-inner-background: #1b2838;
+}
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+.scroll-pane > .corner {
+    -fx-background-color: transparent;
+}
+
+/* --- Стили для карточек игр --- */
+.game-card {
+    -fx-background-color: #2a475e;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 10, 0, 0, 4);
+    -fx-cursor: hand;
+}
+.game-card:hover {
+    -fx-background-color: #3b5f7e;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 242, 255, 0.25), 15, 0, 0, 0);
+}
+.card-image-container {
+    -fx-background-color: #171a21;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: rgba(255, 255, 255, 0.07);
+    -fx-border-width: 1;
+}
+.card-image-placeholder {
+    -fx-background-color: linear-gradient(to bottom right, #171a21, #0c141f);
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: rgba(0, 242, 255, 0.25);
+    -fx-border-width: 1.5;
+}
+.card-image-placeholder .placeholder-text {
+    -fx-text-fill: #00f2ff;
+}
+.card-title {
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+.card-info {
+    -fx-text-fill: #c7d5e0;
+    -fx-font-size: 12px;
+}
+.card-price {
+    -fx-text-fill: #66c0f4;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* Стили маленьких админских кнопок на карточке */
+.action-button, .action-button-danger {
+    -fx-background-color: #171a21;
+    -fx-text-fill: white;
+    -fx-background-radius: 4;
+}
+.action-button:hover { -fx-background-color: #66c0f4; }
+.action-button-danger:hover { -fx-background-color: #ff4c4c; }
+
+/* --- Стили для TableView (Таблицы во вкладке Заказы) --- */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: #415a77;
+}
+.table-view .column-header-background {
+    -fx-background-color: #1b263b;
+}
+.table-view .column-header {
+    -fx-background-color: transparent;
+}
+.table-view .column-header .label {
+    -fx-text-fill: #00f2ff;
+    -fx-font-weight: bold;
+}
+.table-row-cell {
+    -fx-background-color: #0d1b2a;
+    -fx-text-fill: white;
+}
+.table-row-cell:odd {
+    -fx-background-color: #152238;
+}
+.table-row-cell:selected {
+    -fx-background-color: #00b4d8;
+}
+.table-view .cell {
+    -fx-text-fill: white;
+}
+
+.table-view .filler {
+    -fx-background-color: #1b263b;
+}
+
+/* --- Стили для окна детального просмотра --- */
+.details-cover-container {
+    -fx-background-color: #171a21;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: rgba(255, 255, 255, 0.1);
+    -fx-border-width: 1.5;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.6), 15, 0, 0, 5);
+}
+
+.details-price-box {
+    -fx-background-color: rgba(0, 242, 255, 0.05);
+    -fx-border-color: #00f2ff;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 15;
+}
+
+.details-rating-badge {
+    -fx-background-color: #ff4c4c;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 4;
+    -fx-padding: 2 6 2 6;
+    -fx-effect: dropshadow(three-pass-box, rgba(255, 76, 76, 0.4), 6, 0, 0, 0);
+}
+
+.details-title-text {
+    -fx-text-fill: white;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(255,255,255,0.1), 5, 0, 0, 0);
+}
+
+.details-scroll-pane {
+    -fx-background-color: transparent;
+    -fx-control-inner-background: rgba(13, 27, 42, 0.4);
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: rgba(65, 90, 119, 0.4);
+    -fx-border-width: 1;
+    -fx-padding: 8;
+}
+
+.details-scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.details-sys-requirements-text {
+    -fx-text-fill: #00ff66;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 12px;
+}
+
+/* --- СВЕТЛАЯ ТЕМА --- */
+.light-theme {
+    -fx-background-color: #f4f6f9;
+}
+
+.light-theme .top-panel {
+    -fx-background-color: rgba(255, 255, 255, 0.95);
+    -fx-border-color: #0076a8;
+}
+
+.light-theme .logo-text {
+    -fx-text-fill: #0076a8;
+    -fx-effect: dropshadow(gaussian, rgba(0, 118, 168, 0.15), 10, 0.5, 0, 0);
+}
+
+.light-theme .tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #e4e6eb;
+}
+
+.light-theme .tab-pane .tab {
+    -fx-background-color: #f0f2f5;
+    -fx-text-base-color: #4b5563;
+    -fx-border-color: #d1d5db;
+}
+
+.light-theme .tab-pane .tab:selected {
+    -fx-background-color: #ffffff;
+    -fx-text-base-color: #0076a8;
+}
+
+.light-theme .tab-pane .tab-content-area {
+    -fx-background-color: #ffffff;
+}
+
+.light-theme .scroll-pane {
+    -fx-control-inner-background: #f4f6f9;
+}
+
+.light-theme .scroll-pane FlowPane {
+    -fx-background-color: #f4f6f9 !important;
+}
+
+.light-theme .game-card {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e4e6eb;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.06), 8, 0, 0, 2);
+}
+
+.light-theme .game-card:hover {
+    -fx-background-color: #f9fafb;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 118, 168, 0.15), 12, 0, 0, 0);
+    -fx-border-color: #0076a8;
+}
+
+.light-theme .card-title {
+    -fx-text-fill: #1f2937;
+}
+
+.light-theme .card-info {
+    -fx-text-fill: #4b5563;
+}
+
+.light-theme .card-price {
+    -fx-text-fill: #0076a8;
+}
+
+.light-theme .card-image-placeholder {
+    -fx-background-color: linear-gradient(to bottom right, #f3f4f6, #e5e7eb);
+    -fx-border-color: rgba(0, 118, 168, 0.2);
+}
+.light-theme .card-image-placeholder .placeholder-text {
+    -fx-text-fill: #0076a8;
+}
+
+.light-theme .action-button, .light-theme .action-button-danger {
+    -fx-background-color: #e4e6eb;
+    -fx-text-fill: #1f2937;
+}
+
+.light-theme .action-button:hover {
+    -fx-background-color: #0076a8;
+    -fx-text-fill: white;
+}
+
+.light-theme .action-button-danger:hover {
+    -fx-background-color: #ff4c4c;
+    -fx-text-fill: white;
+}
+
+.light-theme .table-view {
+    -fx-border-color: #d1d5db;
+}
+
+.light-theme .table-view .column-header-background {
+    -fx-background-color: #e4e6eb;
+}
+
+.light-theme .table-view .column-header .label {
+    -fx-text-fill: #0076a8;
+}
+
+.light-theme .table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #1f2937;
+}
+
+.light-theme .table-row-cell:odd {
+    -fx-background-color: #f9fafb;
+}
+
+.light-theme .table-row-cell:selected {
+    -fx-background-color: #0076a8;
+}
+
+.light-theme .table-view .cell {
+    -fx-text-fill: #1f2937;
+}
+
+.light-theme .table-view .filler {
+    -fx-background-color: #e4e6eb;
+}
+
+.light-theme Label {
+    -fx-text-fill: #1f2937 !important;
+}
+
+.light-theme .top-panel Label {
+    -fx-text-fill: #0076a8 !important;
+}
+
+.light-theme .logo-text {
+    -fx-text-fill: #0076a8 !important;
+}
+
+/* Переопределения ввода (полей) для светлой темы */
+.light-theme .text-field, 
+.light-theme .choice-box,
+.light-theme .date-picker,
+.light-theme .text-area,
+.light-theme .list-view {
+    -fx-background-color: #ffffff !important;
+    -fx-control-inner-background: #ffffff !important;
+    -fx-text-fill: #1f2937 !important;
+    -fx-border-color: #d1d5db !important;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+.light-theme .list-cell {
+    -fx-text-fill: #1f2937 !important;
+}
+
+.light-theme .list-view .list-cell {
+    -fx-background-color: #ffffff !important;
+    -fx-text-fill: #1f2937 !important;
+}
+
+.light-theme .list-view .list-cell:filled:selected {
+    -fx-background-color: #0076a8 !important;
+    -fx-text-fill: #ffffff !important;
+}
+
+.light-theme .list-view .list-cell:filled:hover {
+    -fx-background-color: #f3f4f6 !important;
+    -fx-text-fill: #1f2937 !important;
+}
+
+.light-theme .text-field:focused, 
+.light-theme .choice-box:focused,
+.light-theme .date-picker:focused,
+.light-theme .text-area:focused,
+.light-theme .list-view:focused {
+    -fx-border-color: #0076a8 !important;
+}
+
+.light-theme .details-price-box {
+    -fx-background-color: rgba(0, 118, 168, 0.05);
+    -fx-border-color: #0076a8;
+}
+
+.light-theme .details-price-box Label {
+    -fx-text-fill: #0076a8 !important;
+}
+
+.light-theme .details-sys-requirements-text {
+    -fx-text-fill: #0d5c3a !important;
+}
+.light-theme .details-title-text {
+    -fx-text-fill: #1f2937 !important;
+}
+.light-theme .details-prop-label {
+    -fx-text-fill: #6b7280 !important;
+}
+.light-theme .details-prop-value {
+    -fx-text-fill: #1f2937 !important;
+}
+.light-theme .details-prop-value-accent {
+    -fx-text-fill: #0076a8 !important;
+}
+.light-theme .details-section-header {
+    -fx-text-fill: #0076a8 !important;
+}
+.light-theme .details-description-text {
+    -fx-text-fill: #374151 !important;
+}
+
+/* --- Стили для Spinner (ввод количества дисков) в темной теме --- */
+.spinner {
+    -fx-background-color: #0d1b2a;
+    -fx-border-color: #415a77;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+.spinner .text-field {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+}
+.spinner .increment-arrow-button,
+.spinner .decrement-arrow-button {
+    -fx-background-color: #1b263b;
+    -fx-background-radius: 0;
+}
+.spinner .increment-arrow-button:hover,
+.spinner .decrement-arrow-button:hover {
+    -fx-background-color: #00b4d8;
+}
+.spinner .increment-arrow-button:pressed,
+.spinner .decrement-arrow-button:pressed {
+    -fx-background-color: #00f2ff;
+}
+
+/* --- Стили для Spinner в светлой теме --- */
+.light-theme .spinner {
+    -fx-background-color: #ffffff !important;
+    -fx-border-color: #d1d5db !important;
+}
+.light-theme .spinner .text-field {
+    -fx-background-color: transparent !important;
+    -fx-text-fill: #1f2937 !important;
+}
+.light-theme .spinner .increment-arrow-button,
+.light-theme .spinner .decrement-arrow-button {
+    -fx-background-color: #e4e6eb !important;
+}
+.light-theme .spinner .increment-arrow-button:hover,
+.light-theme .spinner .decrement-arrow-button:hover {
+    -fx-background-color: #0076a8 !important;
+}
+.light-theme .spinner .increment-arrow-button:pressed,
+.light-theme .spinner .decrement-arrow-button:pressed {
+    -fx-background-color: #005f87 !important;
+}
+
+/* --- Стили для SplitPane --- */
+.split-pane {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+.split-pane *.horizontal-grabber {
+    -fx-background-color: #415a77;
+}
+.light-theme .split-pane *.horizontal-grabber {
+    -fx-background-color: #d1d5db !important;
+}
+
+/* --- Стили для ChoiceBox, TextField и ListView в темной теме --- */
+.choice-box, .text-field, .list-view {
+    -fx-background-color: #1b263b !important;
+    -fx-control-inner-background: #1b263b !important;
+    -fx-text-fill: white !important;
+    -fx-border-color: #415a77 !important;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+.choice-box > .label {
+    -fx-text-fill: white !important;
+}
+.choice-box .context-menu {
+    -fx-background-color: #0d1b2a !important;
+    -fx-border-color: #415a77 !important;
+}
+.choice-box .menu-item:focused {
+    -fx-background-color: #00b4d8 !important;
+}
+.choice-box .menu-item > .label {
+    -fx-text-fill: white !important;
+}
+
+.text-field {
+    -fx-prompt-text-fill: #778da9 !important;
+}
+
+.list-cell {
+    -fx-text-fill: #00f2ff !important;
+}
+.list-view .list-cell {
+    -fx-background-color: #1b263b !important;
+    -fx-text-fill: #00f2ff !important;
+}
+.list-view .list-cell:filled:selected {
+    -fx-background-color: #00b4d8 !important;
+    -fx-text-fill: #0d1b2a !important;
+}
+.list-view .list-cell:filled:hover {
+    -fx-background-color: #2b3b5c !important;
+    -fx-text-fill: #00f2ff !important;
+}
+
+/* --- Стили для карточек и панелей управления --- */
+.details-card {
+    -fx-background-color: rgba(27, 38, 59, 0.85) !important;
+    -fx-background-radius: 8;
+    -fx-border-color: rgba(65, 90, 119, 0.55) !important;
+    -fx-border-width: 1.5;
+}
+
+/* --- Переопределения для светлой темы --- */
+.light-theme .choice-box > .label {
+    -fx-text-fill: #1f2937 !important;
+}
+.light-theme .choice-box .menu-item > .label {
+    -fx-text-fill: #1f2937 !important;
+}
+.light-theme .choice-box .context-menu {
+    -fx-background-color: #ffffff !important;
+    -fx-border-color: #d1d5db !important;
+}
+.light-theme .choice-box .menu-item:focused {
+    -fx-background-color: #e4e6eb !important;
+}
+.light-theme .details-card {
+    -fx-background-color: #ffffff !important;
+    -fx-border-color: #d1d5db !important;
+}
+
+/* --- Стили для заголовков разделов (title-label) --- */
+.title-label {
+    -fx-text-fill: #00f2ff !important;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.light-theme .title-label {
+    -fx-text-fill: #0076a8 !important;
+}
+
+/* --- Стили для панели статистики (Вкладка Статистика) --- */
+.stats-container {
+    -fx-background-color: #1b2838;
+}
+
+.stat-header {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 1px;
+}
+
+.stat-desc {
+    -fx-text-fill: #778da9 !important;
+    -fx-font-size: 10px;
+}
+
+.stat-card-revenue,
+.stat-card-sales,
+.stat-card-orders,
+.stat-card-bestseller {
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-width: 1.5;
+    -fx-padding: 15;
+}
+
+/* Карточка Выручки (Синий/Голубой) */
+.stat-card-revenue {
+    -fx-background-color: linear-gradient(to bottom right, #1a365d, #0f172a);
+    -fx-border-color: #00b4d8;
+}
+.stat-card-revenue .stat-header {
+    -fx-text-fill: #00b4d8 !important;
+}
+
+/* Карточка Проданных копий (Зеленый/Изумрудный) */
+.stat-card-sales {
+    -fx-background-color: linear-gradient(to bottom right, #064e3b, #022c22);
+    -fx-border-color: #34d399;
+}
+.stat-card-sales .stat-header {
+    -fx-text-fill: #34d399 !important;
+}
+
+/* Карточка Заказов (Фиолетовый) */
+.stat-card-orders {
+    -fx-background-color: linear-gradient(to bottom right, #581c87, #3b0764);
+    -fx-border-color: #c084fc;
+}
+.stat-card-orders .stat-header {
+    -fx-text-fill: #c084fc !important;
+}
+
+/* Карточка Лидера продаж (Золотой/Янтарный) */
+.stat-card-bestseller {
+    -fx-background-color: linear-gradient(to bottom right, #78350f, #451a03);
+    -fx-border-color: #fbbf24;
+}
+.stat-card-bestseller .stat-header {
+    -fx-text-fill: #fbbf24 !important;
+}
+
+/* --- СВЕТЛАЯ ТЕМА СТАТИСТИКИ --- */
+.light-theme .stats-container {
+    -fx-background-color: #f4f6f9 !important;
+}
+
+.light-theme .stat-card-revenue {
+    -fx-background-color: linear-gradient(to bottom right, #ebf8ff, #bee3f8) !important;
+    -fx-border-color: #3182ce !important;
+}
+.light-theme .stat-card-revenue Label {
+    -fx-text-fill: #2b6cb0 !important;
+}
+.light-theme .stat-card-revenue #revenueLabel {
+    -fx-text-fill: #1a365d !important;
+}
+.light-theme .stat-card-revenue .stat-desc {
+    -fx-text-fill: #4a5568 !important;
+}
+
+.light-theme .stat-card-sales {
+    -fx-background-color: linear-gradient(to bottom right, #e6fffa, #b2f5ea) !important;
+    -fx-border-color: #319795 !important;
+}
+.light-theme .stat-card-sales Label {
+    -fx-text-fill: #319795 !important;
+}
+.light-theme .stat-card-sales #copiesSoldLabel {
+    -fx-text-fill: #234e52 !important;
+}
+.light-theme .stat-card-sales .stat-desc {
+    -fx-text-fill: #4a5568 !important;
+}
+
+.light-theme .stat-card-orders {
+    -fx-background-color: linear-gradient(to bottom right, #faf5ff, #e9d8fd) !important;
+    -fx-border-color: #805ad5 !important;
+}
+.light-theme .stat-card-orders Label {
+    -fx-text-fill: #805ad5 !important;
+}
+.light-theme .stat-card-orders #paidOrdersLabel {
+    -fx-text-fill: #44337a !important;
+}
+.light-theme .stat-card-orders .stat-desc {
+    -fx-text-fill: #4a5568 !important;
+}
+
+.light-theme .stat-card-bestseller {
+    -fx-background-color: linear-gradient(to bottom right, #fffbeb, #fef3c7) !important;
+    -fx-border-color: #dd6b20 !important;
+}
+.light-theme .stat-card-bestseller Label {
+    -fx-text-fill: #dd6b20 !important;
+}
+.light-theme .stat-card-bestseller #bestSellerLabel {
+    -fx-text-fill: #7b341e !important;
+}
+.light-theme .stat-card-bestseller .stat-desc {
+    -fx-text-fill: #4a5568 !important;
+}

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.StackPane?>
+
+<VBox prefWidth="760.0" prefHeight="580.0" spacing="15.0" styleClass="root" stylesheets="@style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ru.kafpin.frostbuy.GameDetailsController">
+   <padding>
+      <Insets bottom="20.0" left="25.0" right="25.0" top="20.0" />
+   </padding>
+   <children>
+      <!-- Верхний заголовок с кнопкой Назад -->
+      <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="top-panel" style="-fx-background-color: transparent; -fx-padding: 0 0 10 0; -fx-border-width: 0 0 1 0; -fx-border-color: rgba(0, 242, 255, 0.3);">
+         <children>
+            <Button onAction="#onBackClick" styleClass="button" text="%btn.back" style="-fx-font-size: 13px;" />
+            <Label fx:id="headerTitleLabel" text="%label.review" style="-fx-text-fill: #00f2ff; -fx-font-size: 20px; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, rgba(0,242,255,0.3), 10, 0, 0, 0);" />
+         </children>
+      </HBox>
+      
+      <!-- Основное содержимое (Две панели) -->
+      <HBox spacing="25.0" VBox.vgrow="ALWAYS">
+         <children>
+            <!-- Левая колонка: Изображение, Цена, Рейтинг -->
+            <VBox spacing="15.0" alignment="TOP_CENTER" prefWidth="220.0">
+               <children>
+                  <!-- Контейнер для обложки -->
+                  <StackPane fx:id="coverContainer" prefWidth="200.0" prefHeight="280.0" styleClass="details-cover-container">
+                     <children>
+                        <ImageView fx:id="coverImageView" fitWidth="200.0" fitHeight="280.0" preserveRatio="true" />
+                     </children>
+                  </StackPane>
+                  
+                  <!-- Блок с ценой -->
+                  <VBox alignment="CENTER" spacing="5.0" styleClass="details-price-box">
+                     <children>
+                        <Label text="%label.price_header" style="-fx-text-fill: #778da9; -fx-font-size: 10px; -fx-font-weight: bold; -fx-letter-spacing: 1px;" />
+                        <Label fx:id="priceLabel" text="1 999.00 ₽" style="-fx-text-fill: #00f2ff; -fx-font-size: 24px; -fx-font-weight: bold; -fx-effect: dropshadow(gaussian, rgba(0,242,255,0.4), 8, 0.5, 0, 0);" />
+                     </children>
+                  </VBox>
+                  
+                  <!-- Рейтинг возраста -->
+                  <HBox alignment="CENTER" spacing="5.0">
+                     <children>
+                        <Label text="%label.age_rating" style="-fx-text-fill: #778da9; -fx-font-size: 13px;" />
+                        <Label fx:id="ageRatingLabel" text="18+" styleClass="details-rating-badge" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            
+            <!-- Правая колонка: Описание, Свойства, Требования -->
+            <VBox spacing="12.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <!-- Название игры -->
+                  <Label fx:id="titleLabel" text="%label.game_title_input" styleClass="details-title-text" wrapText="true" />
+                  
+                  <!-- Таблица характеристик (простой VBox) -->
+                  <VBox spacing="6.0" style="-fx-background-color: rgba(13, 27, 42, 0.5); -fx-padding: 10; -fx-background-radius: 6; -fx-border-color: rgba(65, 90, 119, 0.3); -fx-border-width: 1;">
+                     <children>
+                        <HBox spacing="10.0">
+                           <children>
+                              <Label text="%label.genre_colon" prefWidth="100.0" styleClass="details-prop-label" style="-fx-text-fill: #778da9; -fx-font-weight: bold;" />
+                              <Label fx:id="genreLabel" text="Экшен" styleClass="details-prop-value" style="-fx-text-fill: white;" />
+                           </children>
+                        </HBox>
+                        <HBox spacing="10.0">
+                           <children>
+                              <Label text="%label.platforms" prefWidth="100.0" styleClass="details-prop-label" style="-fx-text-fill: #778da9; -fx-font-weight: bold;" />
+                              <Label fx:id="platformLabel" text="PC" styleClass="details-prop-value-accent" style="-fx-text-fill: #00f2ff; -fx-font-weight: bold;" />
+                           </children>
+                        </HBox>
+                        <HBox spacing="10.0">
+                           <children>
+                              <Label text="%label.developer" prefWidth="100.0" styleClass="details-prop-label" style="-fx-text-fill: #778da9; -fx-font-weight: bold;" />
+                              <Label fx:id="developerLabel" text="Valve" styleClass="details-prop-value" style="-fx-text-fill: white;" />
+                           </children>
+                        </HBox>
+                        <HBox spacing="10.0">
+                           <children>
+                              <Label text="%label.publisher" prefWidth="100.0" styleClass="details-prop-label" style="-fx-text-fill: #778da9; -fx-font-weight: bold;" />
+                              <Label fx:id="publisherLabel" text="Valve" styleClass="details-prop-value" style="-fx-text-fill: white;" />
+                           </children>
+                        </HBox>
+                        <HBox spacing="10.0">
+                           <children>
+                              <Label text="%label.release_date" prefWidth="100.0" styleClass="details-prop-label" style="-fx-text-fill: #778da9; -fx-font-weight: bold;" />
+                              <Label fx:id="releaseDateLabel" text="2026-05-22" styleClass="details-prop-value" style="-fx-text-fill: white;" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  
+                  <!-- Описание игры -->
+                  <Label text="%label.description_header" styleClass="details-section-header" style="-fx-text-fill: #00f2ff; -fx-font-size: 11px; -fx-font-weight: bold; -fx-letter-spacing: 1px;" />
+                  <ScrollPane fitToWidth="true" prefHeight="100.0" styleClass="details-scroll-pane" VBox.vgrow="ALWAYS">
+                     <content>
+                        <Label fx:id="descriptionLabel" text="Полное описание игры..." styleClass="details-description-text" style="-fx-text-fill: #c7d5e0; -fx-font-size: 13px;" wrapText="true" />
+                     </content>
+                  </ScrollPane>
+                  
+                  <!-- Системные требования -->
+                  <Label text="%label.sys_requirements_header" styleClass="details-section-header" style="-fx-text-fill: #00f2ff; -fx-font-size: 11px; -fx-font-weight: bold; -fx-letter-spacing: 1px;" />
+                  <ScrollPane fitToWidth="true" prefHeight="110.0" styleClass="details-scroll-pane" VBox.vgrow="ALWAYS">
+                     <content>
+                        <Label fx:id="sysRequirementsLabel" text="Системные требования не указаны" styleClass="details-sys-requirements-text" wrapText="true" />
+                     </content>
+                  </ScrollPane>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </children>
+</VBox>
